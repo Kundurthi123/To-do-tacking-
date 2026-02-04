@@ -237,4 +237,40 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('task-id').value = '';
         document.getElementById('modal-title').textContent = 'Add New Task';
     }
+
+    // --- Background Customization ---
+    const bgBtn = document.getElementById('bg-btn');
+    const bgInput = document.getElementById('bg-input');
+    const resetBgBtn = document.getElementById('reset-bg-btn');
+
+    // Load saved background
+    const savedBg = localStorage.getItem('custom-bg');
+    if (savedBg) {
+        document.body.style.backgroundImage = `url(${savedBg})`;
+        resetBgBtn.style.display = 'flex';
+    }
+
+    bgBtn.addEventListener('click', () => {
+        bgInput.click();
+    });
+
+    bgInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function (event) {
+                const bgUrl = event.target.result;
+                document.body.style.backgroundImage = `url(${bgUrl})`;
+                localStorage.setItem('custom-bg', bgUrl);
+                resetBgBtn.style.display = 'flex';
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    resetBgBtn.addEventListener('click', () => {
+        document.body.style.backgroundImage = '';
+        localStorage.removeItem('custom-bg');
+        resetBgBtn.style.display = 'none';
+    });
 });
